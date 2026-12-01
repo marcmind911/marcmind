@@ -18,7 +18,14 @@ ALLOWED_HOSTS = {
     for host in os.environ.get("ALLOWED_HOSTS", "marcmind-hxw2-3bw491cm1-e-tech10.vercel.app").split(",")
     if host.strip()
 }
-ALLOWED_HOSTS.update({"marcmind.com", "www.marcmind.com","marcmind-hxw2.vercel.app"})
+ALLOWED_HOSTS.update(
+    {
+        "marcmind.com",
+        "www.marcmind.com",
+        "marcmindoriginal.vercel.app",
+        "marcmind-hxw2.vercel.app",
+    }
+)
 ALLOWED_HOSTS = list(ALLOWED_HOSTS)
 
 # Vercel provides the active deployment hostname at runtime. Include it so
