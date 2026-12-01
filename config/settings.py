@@ -170,6 +170,7 @@ STRIPE_WEBHOOK_SECRET = os.environ.get(
 PAYSTACK_SECRET_KEY = os.environ.get(
     "PAYSTACK_SECRET_KEY", ""
 )
+STRIPE_PUBLISHABLE_KEY = os.getenv("STRIPE_PUBLISHABLE_KEY", "")
 
 WHATSAPP_NUMBER = os.environ.get(
     "WHATSAPP_NUMBER", ""
