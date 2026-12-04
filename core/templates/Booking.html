@@ -431,7 +431,7 @@
                      {% if service.active %}
                        <option value="{{ service.id }}">
                            {{ service.name }}
-                          — {{ service.currency }} {{ service.amount|floatformat:2 }}
+                          — {{ service.currency }} {{ service.display_amount|floatformat:2 }}
                       </option>
                      {% endif %}
                   {% empty %}

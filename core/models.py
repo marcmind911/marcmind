@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from django.conf import settings
 from django.db import models
 
@@ -8,6 +10,16 @@ class Service(models.Model):
     currency = models.CharField(max_length=3, default="NGN")
     stripe_price_id = models.CharField(max_length=120, blank=True)
     active = models.BooleanField(default=True)
+
+    @property
+    def display_amount(self):
+        zero_decimal_currencies = {
+            "BIF", "CLP", "DJF", "GNF", "JPY", "KMF", "KRW", "MGA",
+            "PYG", "RWF", "VND", "VUV", "XAF", "XOF", "XPF",
+        }
+        divisor = 1 if self.currency.upper() in zero_decimal_currencies else 100
+        return Decimal(self.amount) / divisor
+
     def __str__(self): return self.name
 
 class Purchase(models.Model):
